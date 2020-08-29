@@ -137,7 +137,7 @@ public class MyTileEntity extends TileEntity implements IContentProvider {
     private final ISomeAnotherFeatureHandler someAnotherFeature = /* ... */;
 
     @Override
-    @Nullable // 이 타일엔티티에 존재하지 않는 피쳐의 요청에는 아무 것도 반환해서는 안 되기에, getContent 메소드는 null을 반환할 수 있어야 합니다.
+    @Nullable // 이 타일엔티티에 존재하지 않는 기능의 요청에는 아무 것도 반환해서는 안 되기에, getContent 메소드는 null을 반환할 수 있어야 합니다.
     public <T> T getContent(Class<T> classOfContent){
         if(classOfContent==IMyAwesomeMagic.class) return (T)myAwesomeMagic;
         else if(classOfContent==IEnergyStorage.class) return (T)energyStorage;
