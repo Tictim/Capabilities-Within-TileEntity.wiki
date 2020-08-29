@@ -193,5 +193,5 @@ public interface ICapabilityProvider{
 ```
 우리 시스템에서 `Class` 자체를 주어 핸들링했다면, Capability는 `Capability` 인스턴스를 키 값으로 사용합니다. 또한 ICapabilityProvider는 추가로 `Direction`을 받는데, 이는 블럭의 면 중 어떤 부분에 해당하는 Capability가 요청되었는지를 나타냅니다. 특정 방향에서의 요청에만 응답하는 것으로 특정 면에서만 접근 가능한 인벤토리를 만들거나, 특정 면에서만 전기를 빼낼 수 있게 하는 등의 섬세한 작업이 가능합니다. 이 방향은 `null`값으로 비워 둘 수 있으며, 방향이 없는 Capability 요청은 내부 혹은 자신에서의 요청을 나타냅니다.
 
-또한 반환되는 인스턴스가 바로 지급되는 것이 아니라, `LazyOptional`이라는 인스턴스를 통해 반환됩니다. `LazyOptional`은 이름에서 알 수 있다시피 [실제 값의 요청 시 인스턴스가 생성되는(Lazy)](https://en.wikipedia.org/wiki/Lazy_evaluation) [존재할 수도 있고 없을 수도 있는 값(Optional)](https://en.wikipedia.org/wiki/Nullable_type)입니다. 이 클래스는 보기보다 매우 복잡한 구조와 쓰임새를 가지며, 추후에 더 자세히 설명됩니다.
+또한 반환되는 인스턴스가 바로 지급되는 것이 아니라, `LazyOptional`이라는 인스턴스를 통해 반환됩니다. `LazyOptional`은 이름에서 알 수 있다시피 [실제 값의 요청 시 인스턴스가 생성되는(Lazy)](https://en.wikipedia.org/wiki/Lazy_evaluation) [존재할 수도 있고 없을 수도 있는 값(Optional)](https://en.wikipedia.org/wiki/Nullable_type)입니다. 하지만 이 클래스는 간단한 이름과는 다르게 상당히 비직관적인 구조와 쓰임새를 가지며, 추후에 더 자세히 설명됩니다.
 
