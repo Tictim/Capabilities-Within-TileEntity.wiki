@@ -1,1 +1,1 @@
-Welcome to the Capabilities-Within-TileEntity wiki!
+이 작은 튜토리얼에서는 TileEntity 안에서의 Capability 사용법에 대해 다룹니다.
