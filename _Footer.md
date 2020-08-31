@@ -5,5 +5,5 @@
 1. [**Capability의 필요성**](Capability의-필요성)
 2. [**Capability의 기본 구조**](Capability의-기본-구조)
 3. [**TileEntity에서의 Capability 구현**](TileEntity에서의-Capability-구현)
-4. [**LazyOptional의 고급 사용법**](LazyOptional의-고급-사용법)
-5. [**Capability의 모드 간 상호작용**](Capability의-모드-간-상호작용)
+4. [**LazyOptional의 고급 사용법 (WIP)**](LazyOptional의-고급-사용법)
+5. [**Capability의 모드 간 상호작용 (WIP)**](Capability의-모드-간-상호작용)
