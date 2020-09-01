@@ -78,4 +78,16 @@ public class MyTileEntity extends TileEntity {
     }
 }
 ```
-여기서 가장 중요한 점은 `myAwesomeMagic` **필드는 final이며, 레퍼런스가 절대 변하지 않는다**는 점입니다. 기억하세요! `LazyOptional`의 값은 **단 한 번** evaluate됩니다. Capability로 제공하는 인스턴스를 변경하기 위해서는 상호작용을 부숴먹지 않기 위해 특별한 처리를 해야 하며, 이는 LazyOptional의 고급 사용법에서 설명합니다. 하지만 여전히 LazyOptional 인스턴스를 바꾸는 것은 굉장히 귀찮은 절차를 요구하기에, 가능한 한 권장되지 않는 구조입니다.
+여기서 가장 중요한 점은 `myAwesomeMagic` **필드는 final이며, 레퍼런스가 절대 변하지 않는다**는 점입니다. 기억하세요! `LazyOptional`의 값은 **단 한 번** evaluate됩니다. `LazyOptional`의 고급 사용법에서 다루는 절차를 통해 Capability로 제공하는 인스턴스를 변경할 수 있는 옳은 방법이 존재하기는 하지만, 여전히 LazyOptional 인스턴스를 바꾸는 것은 굉장히 귀찮은 절차를 요구하기에 가능한 한 권장되지 않는 구조입니다.
+
+또한 이 말은 아래와 같은 구현 또한 사용해서는 안 된다는 의미입니다.
+```java
+@Override
+public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side){
+    if(cap==ModCapabilities.MY_AWESOME_MAGIC){
+        return LazyOptional.of(() -> myAwesomeMagic); // 나쁜 코드!
+    }
+    return super.getCapability(cap, side);
+}
+```
+위 코드는 `getCapability` 콜마다 새로운 `LazyOptional` 인스턴스를 생성하게 되며, 이는 `LazyOptional`의 고급 사용법에서 설명되는 이상적인 구조와는 거리가 멉니다.
