@@ -59,7 +59,7 @@ public class MyTileEntity extends TileEntity {
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side){
         if(cap==ModCapabilities.MY_AWESOME_MAGIC){
-            return myAwesomeMagic.cast();
+            return myAwesomeMagicCap.cast();
         }
         return super.getCapability(cap, side);
     }
