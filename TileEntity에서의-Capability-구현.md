@@ -52,7 +52,7 @@ public class MyTileEntity extends TileEntity {
 이와 여러분의 기능이 NBT로 저장되고 로드되어야 한다면, 당연히 이는 따로 핸들링되어야 합니다.
 ```java
 public class MyTileEntity extends TileEntity {
-    private final IMyAwesomeMagic myAwesomeMagic = /* ... */;
+    private final MyAwesomeMagicWithSerializeAndDeserializeAbility myAwesomeMagic = /* ... */;
 
     private final LazyOptional<IMyAwesomeMagic> myAwesomeMagicCap = LazyOptional.of(() -> myAwesomeMagic);
 
